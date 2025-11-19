@@ -1,0 +1,125 @@
+import time
+import sys
+
+def tampilkan_menu():
+    print("\n==============================")
+    print("     CEK HARGA PASAR OFFLINE")
+    print("==============================")
+    print("1. Lihat daftar komoditas")
+    print("2. Cek harga komoditas")
+    print("3. Info tips belanja hemat")
+    print("4. Keluar")
+    print("5. Kasir Sederhana")
+    print("==============================")
+
+def daftar_komoditas():
+    print("\nDaftar Komoditas yang Tersedia:")
+    for item in harga_pasar.keys():
+        print(f"- {item}")
+
+def cek_harga():
+    barang = input("\nMasukkan nama komoditas: ").lower()
+
+    if barang in harga_pasar:
+        harga = harga_pasar[barang]
+        print(f"\nHarga rata-rata nasional untuk {barang.capitalize()}:")
+        print(f"• Harga minimum : Rp {harga['min']:,}")
+        print(f"• Harga maksimum : Rp {harga['max']:,}")
+        print(f"• Harga rata-rata: Rp {harga['avg']:,}")
+    else:
+        print("Komoditas tidak ditemukan di daftar.")
+
+def tips_belanja():
+    print("\n=== Tips Belanja Hemat ===")
+    print("- Bandingkan harga di beberapa toko sebelum membeli.")
+    print("- Belanja di pasar tradisional biasanya lebih murah.")
+    print("- Beli bahan makanan saat masih pagi agar lebih segar.")
+    print("- Manfaatkan promo atau diskon toko.")
+    print("- Buat daftar belanja agar tidak membeli yang tidak perlu.")
+    print("- Simpan uang receh, berguna untuk transaksi kecil.\n")
+
+def keluar():
+    print("\nTerima kasih telah menggunakan aplikasi ini!")
+    sys.exit()
+
+# ===============================
+# FITUR KASIR SEDERHANA
+# ===============================
+def kasir():
+    daftar_belanja = []
+    total_harga = 0
+
+    print("\n=== KASIR SEDERHANA ===")
+    
+    while True:
+        nama = input("\nMasukkan nama barang (atau 'selesai' untuk selesai): ")
+
+        if nama.lower() == "selesai":
+            break
+
+        try:
+            harga = int(input("Masukkan harga barang: Rp "))
+            jumlah = int(input("Masukkan jumlah barang: "))
+
+            subtotal = harga * jumlah
+            daftar_belanja.append((nama, harga, jumlah, subtotal))
+            total_harga += subtotal
+
+            print(f"Subtotal: Rp {subtotal:,}")
+        except ValueError:
+            print("Input tidak valid, hanya angka yang diperbolehkan.")
+
+    print("\n==============================")
+    print("           STRUK BELANJA       ")
+    print("==============================")
+
+    for barang, harga, jumlah, subtotal in daftar_belanja:
+        print(f"{barang.capitalize()} x{jumlah}  - Rp {subtotal:,}")
+
+    print("------------------------------")
+    print(f"TOTAL BELANJA : Rp {total_harga:,}")
+
+    try:
+        bayar = int(input("Masukkan jumlah uang bayar: Rp "))
+        if bayar < total_harga:
+            print("Uang tidak cukup!")
+        else:
+            kembalian = bayar - total_harga
+            print(f"KEMBALIAN : Rp {kembalian:,}")
+    except ValueError:
+        print("Input tidak valid.")
+
+# ===============================
+# DATA HARGA PASAR OFFLINE
+# ===============================
+harga_pasar = {
+    "beras": {"min": 12000, "max": 16000, "avg": 14000},
+    "telur": {"min": 25000, "max": 30000, "avg": 28000},
+    "gula": {"min": 14000, "max": 17000, "avg": 15500},
+    "minyak goreng": {"min": 13000, "max": 18000, "avg": 15000},
+    "cabai merah": {"min": 40000, "max": 90000, "avg": 65000},
+    "bawang merah": {"min": 25000, "max": 45000, "avg": 35000},
+    "bawang putih": {"min": 22000, "max": 35000, "avg": 28000},
+    "ayam potong": {"min": 30000, "max": 45000, "avg": 37000},
+    "daging sapi": {"min": 110000, "max": 135000, "avg": 120000}
+}
+
+# ===============================
+# PROGRAM UTAMA
+# ===============================
+while True:
+    tampilkan_menu()
+    pilihan = input("Pilih menu (1-5): ")
+
+    if pilihan == "1":
+        daftar_komoditas()
+    elif pilihan == "2":
+        cek_harga()
+    elif pilihan == "3":
+        tips_belanja()
+    elif pilihan == "4":
+        keluar()
+    elif pilihan == "5":
+        kasir()
+    else:
+        print("Pilihan tidak valid. Silakan coba lagi.")
